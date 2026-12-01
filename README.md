@@ -35,6 +35,14 @@ Approval-gated **plan-first workflow** — forces alignment → plan → explici
 | `ctrl+shift+s` | Toggle the side checklist panel — same toggle as `/plans panel`; rebindable via pi keybindings |
 | `/plans done` | Mark the active plan `done` and clear the widget |
 
+### markdown-renderer
+
+Display-only **rendered Markdown** for `read` tool results on `.md` / `.markdown` / `.mdx` files.
+
+- **Collapsed**: a compact summary line (path + line count) with a hint to expand. The model still receives the untouched raw file content — rendering affects the TUI only.
+- **Expanded (ctrl+e)**: the full content rendered through pi-tui's Markdown component — styled headings, lists, tables, quotes, and syntax-highlighted code blocks — plus a truncation warning when the read was truncated.
+- **Falls through to the built-in read renderer** for everything else: non-markdown paths, errors, images, and partial (streaming) results render unchanged.
+
 #### Optional: pointer in your AGENTS.md
 
 If you keep a user-level `~/.pi/agent/AGENTS.md`, a one-liner keeps it from duplicating the rules:
@@ -48,10 +56,9 @@ guidelines. Read-only exploration, Q&A, and trivial single-step fixes are exempt
 
 ## Coming soon
 
-- **Markdown renderer**
 - **Project overview**
 
-Both are imported from the author's local setup — drop a file in `extensions/` and it ships.
+Imported from the author's local setup — drop a file in `extensions/` and it ships.
 
 ## Development
 
