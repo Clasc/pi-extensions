@@ -1,5 +1,5 @@
 /**
- * Smoke test for the plan-mode extension.
+ * Test suite for the plan-mode extension.
  *
  * Runs against a throwaway PI_CODING_AGENT_DIR — never touches real plans.
  * Loads the extension with a mocked ExtensionAPI and exercises every flow:

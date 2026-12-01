@@ -1,7 +1,7 @@
 {
-  "name": "pi-plan-mode",
+  "name": "pi-extensions",
   "version": "1.0.0",
-  "description": "Approval-gated plan workflow for pi: propose_plan dialog, enforcement gate, plan checklist widget, [DONE:n] tracking, /plan and /plans commands.",
+  "description": "Self-made pi extensions: plan-mode plan workflow, and more — installable as one pi package.",
   "type": "module",
   "keywords": [
     "pi-package"
@@ -9,12 +9,12 @@
   "license": "MIT",
   "pi": {
     "extensions": [
-      "./extensions/plan-mode.ts"
+      "extensions/*.ts"
     ]
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
-    "test": "node --test test/smoke.mjs"
+    "test": "node --test"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",

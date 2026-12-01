@@ -39,10 +39,10 @@
  * fixes stay friction-free.
  *
  * State lives in transcript entries (survives resume); approved plan files in
- * ~/.pi/agent/plans/ survive sessions. Unfinished plans are surfaced on
- * session start.
+ * ~/.pi/agent/plans/ survive sessions. State survives session resume.
  *
- * Install: ~/.pi/agent/extensions/plan-mode.ts (auto-loaded, hot-reloadable).
+ * Install: part of the pi-extensions package (extensions/plan-mode.ts,
+ * auto-discovered via the package manifest; hot-reloadable).
  *
  * Fully self-contained: the workflow rules travel with the tool via
  * `promptGuidelines` (appended to the system prompt while the tool is
