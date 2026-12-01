@@ -4,11 +4,13 @@ Approval-gated **plan-first workflow** for [pi](https://pi.dev) — a single-fil
 
 ## What it does
 
-- **`propose_plan` tool** (model-only): the model presents a plan (title + markdown body); an **Approve / Adjust / Cancel** dialog blocks until you decide. Approve → implemented; Adjust → feedback loop; Cancel → no implementation.
+- **`propose_plan` tool** (model-only): the model presents a plan (title + markdown body); an **Approve / Adjust / Cancel** dialog blocks until you decide. The dialog shows a bounded preview of the plan, and the full plan renders in the transcript above the dialog. Approve → implemented; Adjust → feedback loop; Cancel → no implementation.
 - **Enforcement gate**: while the dialog is open, mutating tool calls are blocked; read-only tools pass. With no plan pending, everything is silent (questions, reads, trivial fixes stay friction-free).
-- **Plan checklist widget**: the approved plan's numbered steps render above the editor (`☐`/`☑`, max 6 lines). The model emits `[DONE:n]` as each step completes and the widget ticks live.
+- **Plan checklist widget**: the approved plan's numbered steps render above the editor (`☐`/`☑`) as at most 5 lines — one truncated line per visible step, a 3-step window around the current step, progress (`d/t`) in the header, and a `+N more — /plans` pointer; `/plans` shows the full list. The model emits `[DONE:n]` as each step completes and the widget ticks live; clicking the widget opens the full side panel.
+- **Side panel**: the **full checklist in a full-height right-hand sidebar** opens automatically when a plan is approved (and on session resume while a plan is active); `/plans panel`, `ctrl+shift+s`, or a click toggles it off/on (auto-hidden below 100 columns, bottom 3 rows reserved for the editor + status line, visible steps scale with terminal height, never steals keyboard focus; the shortcut is rebindable via pi keybindings, and mouse clicks work in fullscreen mode); a manual dismissal sticks until the next plan approval.
+- **Plan manager**: bare `/plans` in the TUI opens a focused overlay listing every plan (newest first) — `d` toggles approved/done, `a` activates it as the current checklist (opens the side panel), `x` deletes with an inline y/n confirm, `Enter` views the full body, `Esc`/`q` closes. Outside the TUI `/plans` keeps the plain listing.
 - **Workflow rules travel with the tool** via `promptGuidelines` — the model gets the full convention (when to propose, exemptions, `[DONE:n]`, `/plans done`) in its system prompt. The extension file is fully self-contained.
-- **Persistence**: approved plans are written to `<agent-dir>/plans/YYYY-MM-DD-<slug>.md` (`status: approved`); unfinished plans are surfaced on session start. State survives session resume.
+- **Persistence**: approved plans are written to `<agent-dir>/plans/YYYY-MM-DD-<slug>.md` (`status: approved`). State survives session resume.
 
 ## Commands
 
@@ -16,7 +18,9 @@ Approval-gated **plan-first workflow** for [pi](https://pi.dev) — a single-fil
 |---|---|
 | `/plan <task>` | Force the plan flow for a task (skips the "is a plan needed?" judgment) |
 | `/plan` | Usage hint |
-| `/plans` | List saved plans + full checklist of the active plan |
+| `/plans` | Open the plan manager (TUI); plain listing otherwise |
+| `/plans panel` | Toggle the full-checklist side panel (opens automatically on plan approval / resume; suppresses the widget while open) |
+| `ctrl+shift+s` | Toggle the side checklist panel — same toggle as `/plans panel`; rebindable via pi keybindings |
 | `/plans done` | Mark the active plan `done` and clear the widget |
 
 ## Install
